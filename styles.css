@@ -33,7 +33,7 @@ h2 { font-size: 40px; }
 .btn.solid, .pill.solid { background: var(--text); color: var(--bg); }
 .hero-photo { display: flex; justify-content: center; min-width: 0; }
 .photo-wrap { position: relative; width: min(400px, 100%); }
-.photo-wrap img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 6px solid #181b22; box-shadow: 0 0 0 1px var(--line); }
+.photo-wrap img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 34%; border-radius: 50%; border: 6px solid #181b22; box-shadow: 0 0 0 1px var(--line); }
 .bubble { position: absolute; right: -84px; bottom: 12px; background: var(--accent); color: var(--bg); padding: 10px 16px; border-radius: 14px 14px 14px 2px; font-weight: 700; white-space: nowrap; }
 
 /* ---------- work ---------- */
