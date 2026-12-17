@@ -1,0 +1,659 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<a href="../index.html#work" style="display:block;padding:10px 16px;font:600 14px system-ui,sans-serif;background:#0e1014;color:#8fa8ff;text-decoration:none">← Back to portfolio</a>
+<title>QuickBites Case Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one column (~980px) under a sticky section bar. Every section is one visual you can touch; text is labels, not paragraphs. Kitchen-ticket motif in the hero. */
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --sunk:#e9eeec; --fg:#14232a; --muted:#5a6a70; --line:#d6dedb;
+  --tomato:#e04e33; --tomato-soft:#fde5df; --teal:#0f7a76; --teal-soft:#dcefed; --amber:#b7791f; --amber-soft:#fbefd9;
+  --hero:#14232a; --on-hero:#f4f6f5; --hot:#ff7a5f;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1517; --surface:#152024; --sunk:#1d2c31; --fg:#e4ecea; --muted:#9aaaa8; --line:#2a3a3f;
+  --tomato:#ff7a5f; --tomato-soft:#3a201b; --teal:#4cc2bb; --teal-soft:#16322f; --amber:#e8b05a; --amber-soft:#332715;
+  --hero:#0a1012; --on-hero:#e4ecea; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1517; --surface:#152024; --sunk:#1d2c31; --fg:#e4ecea; --muted:#9aaaa8; --line:#2a3a3f;
+  --tomato:#ff7a5f; --tomato-soft:#3a201b; --teal:#4cc2bb; --teal-soft:#16322f; --amber:#e8b05a; --amber-soft:#332715;
+  --hero:#0a1012; --on-hero:#e4ecea; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;letter-spacing:-.025em}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tomato);font-weight:600}
+.hint{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px;border-radius:6px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:.45rem 1rem;cursor:pointer;font-size:.86rem;font-weight:600}
+.btn:hover{border-color:var(--fg)}
+.btn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:disabled{opacity:.4;cursor:default}
+.seg{display:inline-flex;background:var(--sunk);border-radius:99px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:99px;padding:.42rem 1rem;cursor:pointer;font-size:.86rem;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+
+/* hero */
+.hero{background:var(--hero);color:var(--on-hero);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:3rem}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(3.2rem,10vw,5.8rem);font-weight:800;letter-spacing:-.045em;margin-top:.5rem}
+.hero h1 span{color:var(--hot)}
+.hero .tag{font-size:1.2rem;opacity:.85;margin-top:.4rem}
+.words{margin-top:1.5rem;display:flex;gap:.7rem;flex-wrap:wrap;font-family:var(--display);font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:800}
+.words span{opacity:.3;transition:opacity .4s,color .4s}
+.words span.on{opacity:1}
+.words span.last.on{color:var(--hot)}
+.hero .by{margin-top:1.3rem;font-family:var(--mono);font-size:.74rem;opacity:.6;letter-spacing:.06em}
+.ticket{background:#fbfaf6;color:#1b1b1b;border-radius:6px;padding:1.1rem 1.2rem 1.3rem;font-family:var(--mono);font-size:.8rem;transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;max-width:310px;justify-self:end;width:100%}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 6px 0,transparent 6px,#fbfaf6 6.5px) -6px 0/12px 8px repeat-x}
+.ticket .row{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
+.ticket hr{border:0;border-top:1.5px dashed #b9b4a8;margin:.5rem 0}
+.ticket .big{font-size:1rem;font-weight:600}
+.stamp{display:inline-block;border:2px solid #0f7a76;color:#0f7a76;padding:.1rem .5rem;border-radius:4px;font-weight:600;transform:rotate(-4deg);margin-top:.5rem}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:.3rem;overflow-x:auto;padding-block:.5rem;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--muted);font-size:.83rem;font-weight:600;padding:.32rem .75rem;border-radius:99px}
+.nav a.on{background:var(--fg);color:var(--bg)}
+
+section{padding-block:3.2rem;border-bottom:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.3rem;min-width:0}
+
+/* tldr flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;padding-top:2.2rem}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.85rem .9rem;position:relative;min-width:0}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-.62rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;z-index:1;background:var(--bg);line-height:1}
+.flow .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.flow b{display:block;font-family:var(--display);font-size:1.02rem;line-height:1.2;margin-top:.25rem}
+
+/* problem: time stack */
+.stack-wrap{display:flex;flex-direction:column;gap:1rem}
+.lanerow{display:grid;grid-template-columns:120px 1fr;gap:.8rem;align-items:center}
+.lanerow .who{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.stack{display:flex;height:58px;background:var(--sunk);border-radius:10px;overflow:hidden;position:relative}
+.blk{height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 .55rem;font-size:.74rem;font-weight:600;white-space:nowrap;overflow:hidden;border-right:2px solid var(--surface);transition:flex-basis .6s cubic-bezier(.4,.1,.2,1),opacity .4s;cursor:default}
+.blk small{font-family:var(--mono);font-weight:400;opacity:.85}
+.b0{background:#f2b8a9;color:#5a1a0d}.b1{background:#f5cf8a;color:#4f3204}.b2{background:#e7836c;color:#fff}.b3{background:#cfa25e;color:#fff}.b4{background:#e04e33;color:#fff}.b5{background:#0f7a76;color:#fff}.b6{background:#4aa29d;color:#fff}
+.total{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.total .n{font-family:var(--display);font-size:clamp(2.6rem,7vw,3.6rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tomato);transition:color .4s}
+.total .n.good{color:var(--teal)}
+.pains{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin-top:1.2rem}
+.pain{perspective:600px;height:96px;cursor:pointer;background:none;border:0;padding:0}
+.pain .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.pain.flip .in{transform:rotateY(180deg)}
+.pain .f,.pain .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:.5rem;font-size:.8rem}
+.pain .f{background:var(--surface);border:1px solid var(--line)}
+.pain .f b{font-family:var(--display);font-size:1rem}
+.pain .f .ic{font-size:1.4rem;line-height:1;margin-bottom:.25rem;color:var(--tomato);font-family:var(--mono);font-weight:600}
+.pain .b{background:var(--tomato);color:#fff;transform:rotateY(180deg);font-weight:500}
+
+/* two sides */
+.sides{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center}
+.side{display:flex;flex-direction:column;gap:.5rem}
+.side .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.person{display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.6rem .8rem;cursor:pointer;text-align:left}
+.person .av{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;flex:none;background:var(--teal-soft);color:var(--teal)}
+.person.r .av{background:var(--tomato-soft);color:var(--tomato)}
+.person b{font-size:.92rem;display:block}
+.person span.s{font-size:.8rem;color:var(--muted)}
+.person[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.person .star{margin-left:auto;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.06em;color:var(--tomato);text-transform:uppercase}
+.hub{width:9rem;height:9rem;border-radius:50%;background:var(--hero);color:var(--on-hero);display:grid;place-items:center;text-align:center;padding:1rem;font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1.15;position:relative}
+.hub::before,.hub::after{content:"";position:absolute;top:50%;width:1rem;height:2px;background:var(--line)}
+.hub::before{left:-1rem}.hub::after{right:-1rem}
+.hub small{display:block;font-family:var(--mono);font-size:.62rem;font-weight:400;opacity:.7;margin-top:.3rem;letter-spacing:.06em}
+.sideinfo{margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.sideinfo div{background:var(--sunk);border-radius:10px;padding:.7rem .9rem;font-size:.92rem}
+.sideinfo .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* journey path */
+.path{position:relative;height:120px;margin:0 .6rem}
+.path .line{position:absolute;left:0;right:0;top:46px;height:4px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px);border-radius:2px}
+.path .done{position:absolute;left:0;top:46px;height:4px;background:var(--tomato);border-radius:2px;transition:width .6s}
+.stop{position:absolute;top:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.45rem;background:none;border:0;cursor:pointer;padding:0}
+.stop .dot{width:36px;height:36px;border-radius:50%;background:var(--surface);border:2.5px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:.78rem;font-weight:600;transition:all .3s}
+.stop.past .dot{border-color:var(--tomato);color:var(--tomato)}
+.stop.cur .dot{background:var(--tomato);border-color:var(--tomato);color:#fff;transform:scale(1.15)}
+.stop .nm{font-size:.78rem;font-weight:600;color:var(--muted)}
+.stop.cur .nm{color:var(--fg)}
+.cab{position:absolute;top:4px;transform:translateX(-50%);font-size:1.25rem;transition:left .6s}
+.jcard{display:grid;grid-template-columns:auto 1fr 1fr;gap:1rem;align-items:center;margin-top:.6rem}
+.jcard .time{font-family:var(--display);font-size:1.8rem;font-weight:800;color:var(--tomato);font-variant-numeric:tabular-nums}
+.jcard .time small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--muted);font-weight:400}
+.bubble{background:var(--sunk);border-radius:12px;padding:.7rem .9rem;font-size:.9rem}
+.bubble .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bubble.app{background:var(--teal-soft)}
+.jctl{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+
+/* simulator */
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-bottom:1.2rem}
+.control label{display:flex;justify-content:space-between;font-size:.84rem;font-weight:600;margin-bottom:.35rem}
+.control label output{font-family:var(--mono);color:var(--tomato)}
+input[type=range]{width:100%;accent-color:var(--tomato)}
+.lanes-box{overflow-x:auto;padding-top:1.4rem}
+.lanes-inner{min-width:520px}
+.lanes{display:grid;gap:.7rem}
+.lane{display:grid;grid-template-columns:80px 1fr;gap:.8rem;align-items:center}
+.lane .who{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.track{position:relative;height:34px;background:var(--sunk);border-radius:8px}
+.sb{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 .5rem;font-size:.72rem;font-family:var(--mono);white-space:nowrap;overflow:hidden;border-radius:6px;transition:left .25s,width .25s}
+.travel{background:var(--teal);color:#fff}
+.queue{background:repeating-linear-gradient(45deg,var(--amber-soft),var(--amber-soft) 6px,transparent 6px,transparent 12px);color:var(--amber);border:1px dashed var(--amber)}
+.cook{background:var(--tomato);color:#fff}
+.marker{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--fg);transition:left .25s}
+.marker::after{content:attr(data-l);position:absolute;top:-1.25rem;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;white-space:nowrap;background:var(--fg);color:var(--bg);padding:0 .35rem;border-radius:4px}
+.axis{display:grid;grid-template-columns:80px 1fr;gap:.8rem;margin-top:.4rem}
+.ticks{position:relative;height:1.2rem;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.verdict{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.vpill{font-family:var(--mono);font-size:.82rem;padding:.4rem .8rem;border-radius:99px;background:var(--sunk)}
+.vpill b{font-family:var(--display);font-size:1rem}
+.state{font-weight:700;padding:.4rem .9rem;border-radius:99px;font-size:.86rem}
+.state.ok{background:var(--teal-soft);color:var(--teal)}.state.warn{background:var(--amber-soft);color:var(--amber)}
+
+/* board */
+.board-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.lane3{background:var(--sunk);border-radius:14px;padding:.8rem;min-width:0}
+.lane3 h3{font-size:1rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.lane3 .cnt{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.lane3.mvp{background:var(--tomato-soft)}
+.chiplist{display:flex;flex-wrap:wrap;gap:.4rem}
+.fchip{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.35rem .6rem;font-size:.82rem;font-weight:500;cursor:pointer;transition:opacity .3s,transform .2s;display:inline-flex;align-items:center;gap:.4rem}
+.fchip i{width:.5rem;height:.5rem;border-radius:50%;flex:none}
+.fchip.c i{background:var(--teal)}.fchip.r i{background:var(--tomato)}
+.fchip.dim{opacity:.25}
+.fchip:hover{transform:translateY(-1px)}
+.ftip{margin-top:.8rem;min-height:2.6rem;font-size:.9rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ftip b{font-family:var(--display)}
+.oos{margin-top:.8rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;font-size:.8rem}
+.oos .x{background:var(--sunk);border-radius:6px;padding:.18rem .55rem;text-decoration:line-through;color:var(--muted)}
+
+/* before/after */
+.ba{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);user-select:none}
+.ba .layer{display:grid;grid-template-rows:auto repeat(4,1fr);min-height:330px}
+.ba .layer > div{padding:.9rem 1.2rem;display:flex;align-items:center;gap:.8rem;border-top:1px solid var(--line);font-size:.98rem}
+.ba .layer > div:first-child{border-top:0;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.ba .old{background:var(--sunk);color:var(--muted)}
+.ba .new{position:absolute;inset:0;background:var(--hero);color:var(--on-hero);clip-path:inset(0 0 0 var(--cut,50%))}
+.ba .new > div{border-color:rgba(255,255,255,.12);justify-content:flex-end;text-align:right}
+.ba .new > div:first-child{color:var(--hot)}
+.ba .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;min-width:5.5rem}
+.ba .new .k{order:2;text-align:right}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:var(--hot);transform:translateX(-50%);pointer-events:none}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:2.4rem;height:2.4rem;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font-size:1rem}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* funnel */
+.fun{display:grid;grid-template-columns:1fr 280px;gap:1.2rem;align-items:center}
+.fbars{display:flex;flex-direction:column;align-items:center;gap:5px}
+.fbar{height:42px;border-radius:8px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:600;cursor:pointer;border:0;transition:filter .2s,transform .2s;padding:0 .5rem;white-space:nowrap;overflow:hidden}
+.fbar:nth-child(odd){background:#13908a}
+.fbar[aria-pressed="true"]{background:var(--tomato);transform:scale(1.03)}
+.ns{background:var(--hero);color:var(--on-hero);border-radius:16px;padding:1.3rem;text-align:center}
+.ring{width:140px;height:140px;margin:0 auto .8rem;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1.1}
+.ns .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hot)}
+.ns p{font-size:.88rem;opacity:.85;margin-top:.3rem}
+.mdetail{margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mdetail div{background:var(--sunk);border-radius:10px;padding:.7rem .9rem;font-size:.9rem}
+.mdetail .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* risk matrix */
+.rm{display:grid;grid-template-columns:1fr 300px;gap:1.2rem;align-items:start}
+.matrix{position:relative;aspect-ratio:1.35;max-width:100%;border-radius:14px;overflow:hidden;background:linear-gradient(to top right,var(--teal-soft),var(--amber-soft) 55%,var(--tomato-soft))}
+.matrix .ax{position:absolute;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.matrix .gx{bottom:.5rem;right:.8rem}.matrix .gy{top:.6rem;left:.8rem}
+.matrix .q{position:absolute;font-family:var(--display);font-weight:700;font-size:.85rem;opacity:.5}
+.rdot{position:absolute;transform:translate(-50%,50%);width:2.1rem;height:2.1rem;border-radius:50%;border:2.5px solid var(--surface);background:var(--fg);color:var(--bg);font-family:var(--mono);font-weight:600;font-size:.8rem;cursor:pointer;display:grid;place-items:center;transition:transform .2s;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.rdot:hover{transform:translate(-50%,50%) scale(1.12)}
+.rdot[aria-pressed="true"]{background:var(--tomato);color:#fff;transform:translate(-50%,50%) scale(1.2)}
+.rcard h3{font-size:1.3rem;margin:.3rem 0 .8rem}
+.rcard .row{border-top:1px solid var(--line);padding:.6rem 0;font-size:.92rem}
+.rcard .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* validation */
+.val{display:grid;grid-template-columns:200px 1fr;gap:1.4rem;align-items:center}
+.pring{position:relative;width:180px;height:180px}
+.pring svg{transform:rotate(-90deg)}
+.pring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1}
+.pring .c small{display:block;font-family:var(--mono);font-size:.66rem;font-weight:400;color:var(--muted);margin-top:.3rem;letter-spacing:.06em}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.qs label{display:flex;gap:.6rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;cursor:pointer;font-size:.88rem;transition:background .2s}
+.qs input{margin-top:.2rem;accent-color:var(--teal);width:1rem;height:1rem;flex:none}
+.qs label:has(input:checked){background:var(--teal-soft);border-color:transparent}
+.plan{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.plan span{background:var(--sunk);border-radius:99px;padding:.35rem .8rem;font-size:.82rem}
+.plan b{font-family:var(--display)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+.stg{border-radius:14px;padding:1rem;min-height:150px;display:flex;flex-direction:column;gap:.35rem;border:1px dashed var(--line);background:transparent;transition:all .4s;position:relative}
+.stg .s{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stg h3{font-size:1rem}
+.stg p{font-size:.82rem;color:var(--muted)}
+.stg .lock{position:absolute;top:.8rem;right:.8rem;font-size:.9rem;opacity:.5}
+.stg.open{background:var(--surface);border:1px solid var(--line)}
+.stg.open .s{color:var(--teal)}
+.stg.open .lock{display:none}
+.stg:not(.open) h3,.stg:not(.open) p{opacity:.45}
+.gate{margin-top:1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-size:.9rem}
+.gate .g{font-family:var(--mono);font-size:.78rem;background:var(--amber-soft);color:var(--amber);padding:.35rem .7rem;border-radius:8px}
+
+.closing{padding-block:3.5rem 4rem;text-align:center}
+.closing h2{max-width:40rem;margin:0 auto;font-size:clamp(1.6rem,4vw,2.4rem)}
+.closing h2 em{font-style:normal;color:var(--tomato)}
+.closing .sig{margin-top:1.1rem;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+
+@media (max-width:820px){
+  .hero-grid,.fun,.rm,.val,.sides{grid-template-columns:1fr}
+  .ticket{justify-self:start;transform:rotate(0)}
+  .flow{grid-template-columns:1fr 1fr}.flow div::after{display:none}
+  .pains{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hub{margin:0 auto;width:7rem;height:7rem;font-size:.9rem}.hub::before,.hub::after{display:none}
+  .board,.road{grid-template-columns:1fr 1fr}
+  .controls{grid-template-columns:1fr}
+  .jcard{grid-template-columns:1fr}
+  .pring{margin:0 auto}
+  .path .nm{display:none}
+}
+@media (max-width:540px){
+  .flow,.board,.road,.qs,.sideinfo,.mdetail{grid-template-columns:1fr}
+  .pains{grid-template-columns:1fr 1fr}
+  .lanerow{grid-template-columns:1fr;gap:.3rem}
+  .ba .k{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--hot)">Product case study 04</div>
+      <h1>Quick<span>Bites</span></h1>
+      <p class="tag">Mall dining, synchronised with your arrival.</p>
+      <div class="words" id="words"><span class="on">Arrive.</span><span class="on">Sit.</span><span class="on">Enjoy.</span><span class="last on">No waiting.</span></div>
+      <p class="by">SRIMATHI K · PRODUCT DISCOVERY · 2026</p>
+    </div>
+    <div class="ticket" aria-label="Example order ticket">
+      <div class="row big"><span>QUICKBITES #0427</span><span>PICKUP</span></div>
+      <div class="row"><span>Phoenix Mall · L2 food court</span></div>
+      <hr>
+      <div class="row"><span>2× Paneer tikka wrap</span><span>₹358</span></div>
+      <div class="row"><span>1× Masala fries</span><span>₹129</span></div>
+      <div class="row"><span>3× Cold coffee</span><span>₹447</span></div>
+      <hr>
+      <div class="row"><span>Customer ETA</span><b>6:40 PM</b></div>
+      <div class="row"><span>Prep time</span><b>12 min</b></div>
+      <div class="row"><span>Cooking starts</span><b>6:26 PM</b></div>
+      <span class="stamp">ACCEPTED</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap" id="navlinks">
+  <a href="#problem">Problem</a><a href="#users">Users</a><a href="#journey">Journey</a><a href="#sync">Arrival sync</a><a href="#mvp">MVP</a><a href="#different">Positioning</a><a href="#metrics">Metrics</a><a href="#risks">Risks</a><a href="#validate">Validate</a><a href="#roadmap">Roadmap</a>
+</div></nav>
+
+<main>
+<div class="wrap">
+  <div class="flow">
+    <div><span class="k">Problem</span><b>Dining starts only at the counter</b></div>
+    <div><span class="k">Insight</span><b>The meal starts on the way there</b></div>
+    <div><span class="k">Solution</span><b>Pre-order + share your ETA</b></div>
+    <div><span class="k">MVP bet</span><b>Order ahead, kitchen keeps up</b></div>
+    <div><span class="k">North Star</span><b>On-time pre-orders per visitor</b></div>
+  </div>
+</div>
+
+<!-- PROBLEM: time stack -->
+<section id="problem"><div class="wrap">
+  <div class="head"><span class="eyebrow">The problem</span><h2>Where your mall meal time goes</h2></div>
+  <div class="panel stack-wrap">
+    <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center">
+      <div class="seg" role="group" aria-label="Compare">
+        <button type="button" aria-pressed="true" data-v="0">Today</button>
+        <button type="button" aria-pressed="false" data-v="1">With QuickBites</button>
+      </div>
+      <div class="total"><span class="n" id="tot">32 min</span><span class="hint" id="totl">spent inside the mall before eating</span></div>
+    </div>
+    <div class="lanerow"><span class="who">Before arrival</span><div class="stack" id="pre"></div></div>
+    <div class="lanerow"><span class="who">At the mall</span><div class="stack" id="at"></div></div>
+    <span class="hint">Illustrative minutes. Real baselines come from discovery research.</span>
+  </div>
+  <div class="pains" id="pains"></div>
+  <p class="hint" style="margin-top:.6rem">Tap a card to flip it.</p>
+</div></section>
+
+<!-- USERS -->
+<section id="users"><div class="wrap">
+  <div class="head"><span class="eyebrow">Users</span><h2>Two sides have to say yes</h2></div>
+  <div class="sides">
+    <div class="side" id="custSide"><div class="lbl">Customers get the promise</div></div>
+    <div class="hub">QuickBites<small>MATCHES ETA ↔ KITCHEN</small></div>
+    <div class="side" id="restSide"><div class="lbl">Restaurants keep it</div></div>
+  </div>
+  <div class="sideinfo" id="sideinfo"></div>
+</div></section>
+
+<!-- JOURNEY -->
+<section id="journey"><div class="wrap">
+  <div class="head"><span class="eyebrow">Journey</span><h2>Friends, a 7:15 movie, 20 min away</h2></div>
+  <div class="panel">
+    <div class="path" id="path"><div class="line"></div><div class="done" id="done"></div><div class="cab" id="cab" aria-hidden="true">🚕</div></div>
+    <div class="jcard" id="jcard"></div>
+    <div class="jctl">
+      <button class="btn" type="button" id="jb">← Back</button>
+      <button class="btn solid" type="button" id="jn">Next →</button>
+      <button class="btn" type="button" id="jplay">▶ Play the trip</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- SIMULATOR -->
+<section id="sync"><div class="wrap">
+  <div class="head"><span class="eyebrow">How it works</span><h2>Your ETA steers the kitchen. Staff stay in charge.</h2></div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem;align-items:center">
+      <div class="seg" role="group" aria-label="Mode"><button type="button" aria-pressed="true" data-mode="0">🥡 Pickup</button><button type="button" aria-pressed="false" data-mode="1">🍽️ Dine-in</button></div>
+      <span class="hint" id="modeNote">Collect at the counter when it's marked ready</span>
+    </div>
+    <div class="controls">
+      <div class="control"><label for="eta">Arriving in <output id="etaO">20 min</output></label><input id="eta" type="range" min="5" max="45" value="20"></div>
+      <div class="control"><label for="prep">Prep time <output id="prepO">12 min</output></label><input id="prep" type="range" min="5" max="25" value="12"></div>
+      <div class="control"><label for="load">Kitchen load <output id="loadO">Normal</output></label><input id="load" type="range" min="0" max="2" value="1"></div>
+    </div>
+    <div class="lanes-box"><div class="lanes-inner">
+      <div class="lanes">
+        <div class="lane"><span class="who">You</span><div class="track" id="tCust"><div class="sb travel" id="bTravel"></div></div></div>
+        <div class="lane"><span class="who">Kitchen</span><div class="track" id="tKit"><div class="sb queue" id="bQueue"></div><div class="sb cook" id="bCook"></div></div></div>
+      </div>
+      <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
+    </div></div>
+    <div class="verdict">
+      <span class="state ok" id="state">On track</span>
+      <span class="vpill">Arrive <b id="vArr">6:40</b></span>
+      <span class="vpill">Cook <b id="vCook">6:26</b></span>
+      <span class="vpill">Ready <b id="vReady">6:38</b></span>
+      <button class="btn" type="button" id="late">+5 min late</button>
+      <button class="btn" type="button" id="reset">Reset</button>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:.7rem">Now = 6:20 PM. Illustrative. MVP uses a typed-in ETA, no live tracking.</p>
+</div></section>
+
+<!-- MVP BOARD -->
+<section id="mvp"><div class="wrap">
+  <div class="head"><span class="eyebrow">Features &amp; MVP</span><h2>What ships first</h2></div>
+  <div class="board-top">
+    <div class="seg" role="group" aria-label="Highlight side">
+      <button type="button" aria-pressed="true" data-s="all">All</button>
+      <button type="button" aria-pressed="false" data-s="c">● Customer</button>
+      <button type="button" aria-pressed="false" data-s="r">● Restaurant</button>
+    </div>
+    <span class="hint">Tap a feature to see why</span>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="ftip" id="ftip"><span class="hint">MVP test: can a visitor order ahead, and can the outlet accept, cook and hand it over?</span></div>
+  <div class="oos"><b>Not now:</b><span class="x">Multi-city</span><span class="x">Home delivery</span><span class="x">AI recommendations</span><span class="x">Guaranteed tables</span><span class="x">Auto kitchen scheduling</span></div>
+</div></section>
+
+<!-- BEFORE/AFTER -->
+<section id="different"><div class="wrap">
+  <div class="head"><span class="eyebrow">Positioning</span><h2>Built for a planned visit, not a delivery address</h2><span class="hint">Drag the handle</span></div>
+  <div class="ba" id="ba">
+    <div class="layer old">
+      <div>Typical food app</div>
+      <div><span class="k">Built for</span>Delivery to your door</div>
+      <div><span class="k">Location</span>No idea where it is in the mall</div>
+      <div><span class="k">Timing</span>Arrival isn't part of the order</div>
+      <div><span class="k">Tables</span>Separate, or not at all</div>
+    </div>
+    <div class="layer new">
+      <div>QuickBites</div>
+      <div><span class="k">Built for</span>Your visit to the mall</div>
+      <div><span class="k">Location</span>Floor, zone, landmark</div>
+      <div><span class="k">Timing</span>Your ETA is in the order</div>
+      <div><span class="k">Tables</span>Requested with the order</div>
+    </div>
+    <div class="handle"></div>
+    <input type="range" min="0" max="100" value="50" id="baR" aria-label="Compare typical app and QuickBites">
+  </div>
+  <p class="hint" style="margin-top:.6rem">To validate against existing apps before claiming it.</p>
+</div></section>
+
+<!-- METRICS -->
+<section id="metrics"><div class="wrap">
+  <div class="head"><span class="eyebrow">Metrics</span><h2>Measure the customer and the kitchen together</h2></div>
+  <div class="fun">
+    <div>
+      <div class="fbars" id="fbars"></div>
+      <div class="mdetail" id="mdetail"></div>
+    </div>
+    <div class="ns">
+      <div class="ring">
+        <svg viewBox="0 0 140 140" width="140" height="140"><circle cx="70" cy="70" r="60" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="nsArc" cx="70" cy="70" r="60" fill="none" stroke="#ff7a5f" stroke-width="12" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" style="transition:stroke-dashoffset 1.4s ease"/></svg>
+        <div class="c">On time,<br>every time</div>
+      </div>
+      <div class="k">North Star</div>
+      <p>Pre-orders ready within the restaurant's confirmed window, per active visitor</p>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:.7rem">Funnel shape only. Targets get set after a pilot baseline.</p>
+</div></section>
+
+<!-- RISKS -->
+<section id="risks"><div class="wrap">
+  <div class="head"><span class="eyebrow">Risks</span><h2>What could break the promise</h2><span class="hint">Tap a dot · placement is my own assessment</span></div>
+  <div class="rm">
+    <div class="matrix" id="matrix">
+      <span class="ax gy">↑ Impact</span><span class="ax gx">Likelihood →</span>
+      <span class="q" style="top:2.2rem;right:1rem">Fix first</span>
+      <span class="q" style="bottom:2rem;left:1rem">Watch</span>
+    </div>
+    <div class="panel rcard" id="rcard"></div>
+  </div>
+</div></section>
+
+<!-- VALIDATION -->
+<section id="validate"><div class="wrap">
+  <div class="head"><span class="eyebrow">Before building</span><h2>Assumptions to test</h2><span class="hint">Tick them off as research answers them. Saved in your browser.</span></div>
+  <div class="val">
+    <div class="pring">
+      <svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="76" fill="none" stroke="var(--sunk)" stroke-width="14"/><circle id="vArc" cx="90" cy="90" r="76" fill="none" stroke="var(--teal)" stroke-width="14" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="477.5" style="transition:stroke-dashoffset .5s"/></svg>
+      <div class="c"><span id="vNum">0/8</span><small>VALIDATED</small></div>
+    </div>
+    <div>
+      <div class="qs" id="qs"></div>
+      <div class="plan"><span><b>10–15</b> visitor interviews</span><span><b>5–8</b> restaurant staff</span><span>Quiet + peak observation</span><span><b>1</b> mall pilot</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ROADMAP -->
+<section id="roadmap"><div class="wrap">
+  <div class="head"><span class="eyebrow">Roadmap</span><h2>Each stage has to earn the next</h2></div>
+  <div class="road" id="road"></div>
+  <div class="gate"><span class="g" id="gate"></span><button class="btn solid" type="button" id="unlock">Gate passed → unlock</button><button class="btn" type="button" id="relock">Reset</button></div>
+</div></section>
+
+<div class="wrap closing">
+  <span class="eyebrow">Final perspective</span>
+  <h2 style="margin-top:.7rem">From <em>deciding to eat</em> to <em>eating</em>, with no wasted minutes.</h2>
+  <p class="sig">QUICKBITES · PRODUCT CASE STUDY 04 · SRIMATHI K</p>
+</div>
+</main>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* hero words */
+const ws=$$("#words span");
+if(!RM){ let k=0; setInterval(()=>{ ws.forEach((w,i)=>w.classList.toggle("on",i<=k)); k=(k+1)%(ws.length+1); },700); }
+
+/* problem stack */
+const BL=[["Find a place",6,"b0"],["Agree as a group",4,"b1"],["Queue",8,"b2"],["Order",2,"b3"],["Wait for food",12,"b4"]];
+function stack(v){
+  $$("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v));
+  const pre=$("#pre"), at=$("#at"); const max=32;
+  const mk=(n,m,c)=>`<div class="blk ${c}" style="flex:0 0 ${m/max*100}%" title="${n}: ${m} min">${n}<small>${m}m</small></div>`;
+  if(v==0){ pre.innerHTML=""; at.innerHTML=BL.map(b=>mk(...b)).join(""); }
+  else { pre.innerHTML=mk("Pick, order, pay in the cab",8,"b5"); at.innerHTML=mk("Walk",3,"b6")+mk("Grab food",2,"b5"); }
+  const t=v==0?32:5; const n=$("#tot");
+  n.classList.toggle("good",v==1);
+  let cur=parseInt(n.textContent); const step=()=>{ cur+= cur<t?1:-1; n.textContent=cur+" min"; if(cur!==t) setTimeout(step,RM?0:22); }; if(cur!==t) step();
+  $("#totl").textContent=v==0?"spent inside the mall before eating":"inside the mall. The rest happens on the way.";
+}
+$$("[data-v]").forEach(b=>b.onclick=()=>stack(+b.dataset.v)); stack(0);
+
+const P=[["?","Discovery","Which outlets are even here?"],["⏳","Queues","No idea how long the line is"],["↻","Repetition","Browse, decide, order: all at the counter"],["👥","Groups","Five people, five opinions"],["⏰","Timing","Kitchen can't see you coming"],["⧉","Scattered info","Menu, location, status all in different places"]];
+$("#pains").innerHTML=P.map(p=>`<button type="button" class="pain" aria-label="${p[1]}: ${p[2]}"><div class="in"><div class="f"><span class="ic">${p[0]}</span><b>${p[1]}</b></div><div class="b">${p[2]}</div></div></button>`).join("");
+$$(".pain").forEach(c=>c.onclick=()=>c.classList.toggle("flip"));
+
+/* users */
+const U=[
+ ["c","V","Mall visitor","Primary MVP user","Menus, prices, where to go","One place to discover and plan",1],
+ ["c","G","Families & groups","","Agree on one place quickly","Shared choice, order ahead",0],
+ ["c","S","Shoppers on a clock","","Fit food around a movie","Order timed to their ETA",0],
+ ["r","K","Kitchen staff","Essential operator","Clear orders, realistic timing","Queue to accept, delay or pause",1],
+ ["r","M","Restaurant managers","","Control demand and stock","Dashboard and order insights",0],
+ ["r","P","Mall management","Potential partner","Happier visitors","A dining layer across the mall",0]
+];
+U.forEach((u,i)=>{
+  const b=document.createElement("button"); b.type="button"; b.className="person "+u[0];
+  b.innerHTML=`<span class="av">${u[1]}</span><span><b>${u[2]}</b><span class="s">${u[3]||(u[0]=="c"?"Customer":"Restaurant side")}</span></span>${u[6]?'<span class="star">Key</span>':""}`;
+  b.onclick=()=>pickU(i); $(u[0]=="c"?"#custSide":"#restSide").appendChild(b);
+});
+function pickU(i){ $$(".person").forEach((p,k)=>p.setAttribute("aria-pressed",k===i)); const u=U[i];
+  $("#sideinfo").innerHTML=`<div><div class="k">Needs</div>${u[4]}</div><div><div class="k">Gets</div>${u[5]}</div>`; }
+pickU(0);
+
+/* journey */
+const J=[["Discover","6:20","In the cab","Opens app, picks the mall","Shows outlets, menus, availability"],
+ ["Decide","6:22","","Compares menus","Prices, add-ons, dietary info"],
+ ["Plan","6:24","","Fills cart, sets ETA 6:40","Shows the outlet's timing limits"],
+ ["Confirm","6:25","","Places order, pays","Sends it to the kitchen to accept"],
+ ["Prepare","6:26","Cooking","Rides in, checks status","Kitchen cooks and updates status"],
+ ["Arrive","6:40","Food ready","Walks to the counter","Pickup spot or table details"]];
+let js=0, playing=null;
+const path=$("#path");
+J.forEach((s,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="stop"; b.style.left=(i/(J.length-1)*100)+"%";
+  b.innerHTML=`<span class="dot">${i+1}</span><span class="nm">${s[0]}</span>`; b.onclick=()=>{stopPlay();go(i);}; path.appendChild(b); });
+function go(i){ js=i; const pct=i/(J.length-1)*100;
+  $$(".stop").forEach((s,k)=>{s.classList.toggle("cur",k===i);s.classList.toggle("past",k<i);});
+  $("#done").style.width=pct+"%"; $("#cab").style.left=pct+"%"; $("#cab").textContent=i===J.length-1?"🍽️":"🚕";
+  const s=J[i];
+  $("#jcard").innerHTML=`<div class="time">${s[1]}<small>PM${s[2]?" · "+s[2]:""}</small></div><div class="bubble"><div class="k">You</div>${s[3]}</div><div class="bubble app"><div class="k">QuickBites</div>${s[4]}</div>`;
+  $("#jb").disabled=i===0; $("#jn").disabled=i===J.length-1; }
+function stopPlay(){ if(playing){clearInterval(playing);playing=null;$("#jplay").textContent="▶ Play the trip";} }
+$("#jb").onclick=()=>{stopPlay();go(js-1);}; $("#jn").onclick=()=>{stopPlay();go(js+1);};
+$("#jplay").onclick=()=>{ if(playing){stopPlay();return;} go(0); $("#jplay").textContent="❚❚ Pause";
+  playing=setInterval(()=>{ if(js>=J.length-1){stopPlay();return;} go(js+1); },1400); };
+go(0);
+
+/* simulator */
+const NOW=18*60+20, HAND=2, LOADS=[["Quiet",0],["Normal",4],["Peak",10]];
+const fmt=m=>{m=Math.round(m);let h=Math.floor(m/60)%12||12;return `${h}:${String(m%60).padStart(2,"0")}`;};
+const eta=$("#eta"),prep=$("#prep"),load=$("#load");
+function sim(){
+  const e=+eta.value,p=+prep.value,[ln,q]=LOADS[+load.value];
+  $("#etaO").textContent=e+" min"; $("#prepO").textContent=p+" min"; $("#loadO").textContent=ln+(q?` +${q}m`:"");
+  const arr=NOW+e; let start=Math.max(NOW,arr-HAND-p-q); const cook=start+q, ready=cook+p;
+  const span=Math.max(arr,ready)+4-NOW, pc=m=>(m-NOW)/span*100;
+  const set=(el,a,b,l)=>{el.style.left=pc(a)+"%";el.style.width=Math.max(0,pc(b)-pc(a))+"%";el.textContent=l;};
+  set($("#bTravel"),NOW,arr,`On the way · ${e}m`); set($("#bQueue"),start,cook,q?`Queue`:""); $("#bQueue").hidden=!q; set($("#bCook"),cook,ready,`Cooking ${p}m`);
+  $$(".marker").forEach(m=>m.remove());
+  [["tCust",arr,"You arrive"],["tKit",ready,"Ready"]].forEach(([id,t,l])=>{const m=document.createElement("div");m.className="marker";m.dataset.l=l;m.style.left=pc(t)+"%";$("#"+id).appendChild(m);});
+  const tk=$("#ticks"); tk.innerHTML=""; const st=span>40?10:5;
+  for(let t=0;t<=span;t+=st){const s=document.createElement("span");s.style.left=(t/span*100)+"%";s.textContent=fmt(NOW+t);tk.appendChild(s);}
+  $("#vArr").textContent=fmt(arr); $("#vCook").textContent=fmt(cook); $("#vReady").textContent=fmt(ready);
+  const s=$("#state");
+  if(ready>arr){ s.className="state warn"; s.textContent=`⚠ ${Math.round(ready-arr)} min late → kitchen proposes a new time`; }
+  else { s.className="state ok"; s.textContent=`✓ On track · ready ${Math.round(arr-ready)} min early`; }
+}
+[eta,prep,load].forEach(i=>i.addEventListener("input",sim));
+$("#late").onclick=()=>{eta.value=Math.min(45,+eta.value+5);sim();};
+$("#reset").onclick=()=>{eta.value=20;prep.value=12;load.value=1;sim();};
+const MN=["Collect at the counter when it's marked ready","Table only if the outlet confirms it"];
+$$("[data-mode]").forEach(b=>b.onclick=()=>{$$("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#modeNote").textContent=MN[b.dataset.mode];});
+sim();
+
+/* board */
+const F=[
+ ["Mall selection","c","mvp","Keeps discovery about where you're going"],["Restaurant list","c","mvp","Cuisine, floor and zone at a glance"],["Digital menu","c","mvp","Decide before reaching the counter"],["Cart & order","c","mvp","Makes pre-ordering possible"],["Arrival estimate","c","mvp","Gives the kitchen timing context"],["Order status","c","mvp","No guessing after you order"],
+ ["Accept / decline","r","mvp","Stops the app from overpromising"],["Sold-out toggle","r","mvp","No orders for missing items"],["Pause orders","r","mvp","Protects the kitchen at peak hours"],
+ ["Search & filters","c","next","Narrows long lists fast"],["Pickup instructions","c","next","No wandering the food court"],["Online payments","c","next","Faster checkout once the flow works"],["Ratings","c","next","Feedback loop for outlets"],["Prep-time settings","r","next","Promises match kitchen reality"],["Delay alerts","r","next","Tell customers before they arrive"],
+ ["Live GPS ETA","c","later","Needs permission and privacy work"],["Table booking","c","later","Only for outlets that can manage seats"],["Group ordering","c","later","Justify with pilot data first"],["Loyalty","c","later","Retention, after the core works"],["Personalised picks","c","later","Needs order history first"],["Demand forecasting","r","later","Needs real volume data"]
+];
+const LN=[["mvp","Must have · MVP"],["next","Should have · Next"],["later","Could have · Later"]];
+$("#board").innerHTML=LN.map(([k,t])=>`<div class="lane3 ${k}"><h3>${t}<span class="cnt">${F.filter(f=>f[2]===k).length}</span></h3><div class="chiplist">${F.map((f,i)=>f[2]===k?`<button type="button" class="fchip ${f[1]}" data-i="${i}"><i></i>${f[0]}</button>`:"").join("")}</div></div>`).join("");
+$$(".fchip").forEach(c=>c.onclick=()=>{const f=F[c.dataset.i];$("#ftip").innerHTML=`<b>${f[0]}</b><span>→ ${f[3]}</span>`;});
+$$("[data-s]").forEach(b=>b.onclick=()=>{$$("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));const s=b.dataset.s;$$(".fchip").forEach(c=>c.classList.toggle("dim",s!=="all"&&!c.classList.contains(s)));});
+
+/* before/after */
+const ba=$("#ba"), baR=$("#baR");
+const cut=()=>ba.style.setProperty("--cut",baR.value+"%"); baR.addEventListener("input",cut); cut();
+
+/* funnel */
+const M=[["Discover → menu","Listing views that open a menu","Does discovery surface good options?"],["Menu → order","Menu views that become orders","Does checkout support the decision?"],["Pre-order adoption","Orders placed before arriving","Is the core behaviour happening?"],["Order accepted","Orders restaurants accept","Is the supply side reliable?"],["Ready on time","Ready inside the confirmed window","Is timing sync working?"],["Ordered again","Repeat customers in a period","Is there lasting value?"]];
+$("#fbars").innerHTML=M.map((m,i)=>`<button type="button" class="fbar" style="width:${100-i*12}%" data-m="${i}">${m[0]}</button>`).join("");
+function pickM(i){$$(".fbar").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));$("#mdetail").innerHTML=`<div><div class="k">Measures</div>${M[i][1]}</div><div><div class="k">Tells us</div>${M[i][2]}</div>`;}
+$$(".fbar").forEach(b=>b.onclick=()=>pickM(+b.dataset.m)); pickM(4);
+$("#mdetail").insertAdjacentHTML("afterend",`<p class="hint" style="margin-top:.6rem">Also watched: arrival → handover time · cancellations · active restaurants</p>`);
+const arcIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$("#nsArc").style.strokeDashoffset=377*0.18;arcIO.disconnect();}}),{threshold:.4});
+arcIO.observe($(".ring"));
+
+/* risks */
+const R=[["Restaurants don't join",70,88,"Users see too few options","Pilot with a few committed outlets; dead-simple onboarding"],
+ ["Peak-hour overload",82,72,"Delays and rejected orders","Capacity limits and a pause button"],
+ ["Wrong ETAs",72,56,"Food too early or too late","Easy ETA updates; kitchen controls start time"],
+ ["Outdated stock",56,42,"Orders for missing items","One-tap sold-out toggle"],
+ ["Refund disputes",34,58,"Lost trust, support load","Clear cancel and refund rules"],
+ ["Table clashes",46,34,"Bookings vs walk-ins","Tables optional, only for ready outlets"],
+ ["Location privacy",22,40,"Tracking feels invasive","No live tracking in MVP; opt-in later"],
+ ["Lost in the mall",40,20,"Can't find the outlet","Floor, zone and landmark on every order"]];
+const mx=$("#matrix");
+R.forEach((r,i)=>{const d=document.createElement("button");d.type="button";d.className="rdot";d.textContent=i+1;d.style.left=r[1]+"%";d.style.bottom=r[2]+"%";d.setAttribute("aria-label",r[0]);d.onclick=()=>pickR(i);mx.appendChild(d);});
+function pickR(i){$$(".rdot").forEach((d,k)=>d.setAttribute("aria-pressed",k===i));const r=R[i];
+  $("#rcard").innerHTML=`<span class="eyebrow">Risk ${i+1} of ${R.length}</span><h3>${r[0]}</h3><div class="row"><div class="k">If it happens</div>${r[3]}</div><div class="row"><div class="k">Fix</div>${r[4]}</div>`;}
+pickR(0);
+
+/* validation */
+const Q=["Is the wait bad enough to change behaviour?","Would people order before seeing the mall?","Can people estimate their ETA well?","Will restaurants accept travelling customers?","How do kitchens handle peak hours today?","Pickup, dine-in, or both?","What makes order status trustworthy?","App download, web app or QR code?"];
+let sv={}; try{sv=JSON.parse(localStorage.getItem("qb-checks")||"{}");}catch(e){}
+$("#qs").innerHTML=Q.map((q,i)=>`<label for="q${i}"><input type="checkbox" id="q${i}" ${sv[i]?"checked":""}><span>${q}</span></label>`).join("");
+function vp(){const c=$$("#qs input:checked").length;$("#vNum").textContent=`${c}/${Q.length}`;$("#vArc").style.strokeDashoffset=477.5*(1-c/Q.length);}
+$("#qs").addEventListener("change",e=>{sv[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem("qb-checks",JSON.stringify(sv));}catch(err){}vp();});
+vp();
+
+/* roadmap */
+const S=[["Reliable pre-ordering","Menus, orders, ETA, pickup"],["Dine-in","Confirmed tables"],["Smarter arrival","Opt-in live ETA, mall maps"],["Personalisation","Favourites, groups, loyalty"],["Mall ecosystem","More malls, parking, events"]];
+const G=["Pilot: restaurants accept and deliver on time","Outlets can manage seat inventory","Users trust status; ask for live ETA","Repeat ordering holds steady","Repeatable across malls"];
+let open=1;
+function road(){ $("#road").innerHTML=S.map((s,i)=>`<div class="stg ${i<open?"open":""}"><span class="lock">🔒</span><span class="s">Stage ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+  $("#gate").textContent=open<S.length?`Gate to stage ${open+1}: ${G[open-1]}`:"All stages unlocked"; $("#unlock").disabled=open>=S.length; }
+$("#unlock").onclick=()=>{open=Math.min(S.length,open+1);road();}; $("#relock").onclick=()=>{open=1;road();};
+road();
+
+/* nav */
+const links=$$("#navlinks a");
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>{const on=a.getAttribute("href")==="#"+en.target.id;a.classList.toggle("on",on);if(on)a.parentElement.scrollTo({left:a.offsetLeft-40,behavior:"smooth"});});}}),{rootMargin:"-45% 0px -50% 0px"});
+$$("section[id]").forEach(s=>io.observe(s));
+})();
+</script>
+
+</body></html>
